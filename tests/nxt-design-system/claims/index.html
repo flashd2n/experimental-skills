@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claims queue · Personal lines</title>
+  <link rel="stylesheet" href="./queue.css">
+  <script defer src="./claims.js"></script>
+  <script defer src="./queue.js"></script>
+</head>
+<body>
+  <header class="titlebar">
+    <span class="monogram">CQ</span>
+    <div><h1>Claims queue</h1><p>Personal lines · Northeast region</p></div>
+    <button class="icon" id="theme" aria-label="Switch to light theme"><svg aria-hidden="true" class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+  <path d="M8 1a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V2a1 1 0 0 1 1-1Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm7 3a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM3 8a1 1 0 0 1-1 1H1a1 1 0 0 1 0-2h1a1 1 0 0 1 1 1Zm5 5a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm4.95-9.95a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0ZM5.17 10.83a1 1 0 0 1 0 1.414l-.707.707a1 1 0 0 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0Zm7.78 2.121a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 0 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414ZM5.17 5.17a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 4.463 3.05l.707.707a1 1 0 0 1 0 1.414Z"/>
+</svg>
+<svg aria-hidden="true" class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+  <path d="M6.2 1.3a.75.75 0 0 1 .2.85 5.5 5.5 0 0 0 7.45 7.45.75.75 0 0 1 1.02.96A7 7 0 1 1 5.35 1.1a.75.75 0 0 1 .85.2Z"/>
+</svg>
+</button>
+  </header>
+  <div class="workspace">
+    <main>
+      <section id="metrics" aria-label="Team workload"></section>
+      <div class="tools">
+        <div class="tabs" role="group" aria-label="Claim views"></div>
+        <div class="shortcuts">
+          <button class="icon" id="find" aria-label="Search" title="Search" aria-controls="search" aria-expanded="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.6" cy="6.6" r="4.7"/><path d="m10.2 10.2 4 4"/></svg>
+          </button>
+          <button id="options" aria-controls="filters" aria-expanded="false" title="Filters and sorting" aria-label="Filters and sorting">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4h3m4 0h7M1 12h7m4 0h3"/><circle cx="6" cy="4" r="1.8"/><circle cx="10" cy="12" r="1.8"/></svg>
+            <span>Filters</span>
+          </button>
+        </div>
+        <div id="filters">
+          <label>Adjuster<select id="owner"></select></label>
+          <label>Status<select id="status"></select></label>
+          <label>Line<select id="line"></select></label>
+          <label class="sorting">Sort by<select id="sort"></select></label>
+        </div>
+        <input id="search" type="search" placeholder="Search by claim, insured, policy, loss…" aria-label="Search claims" autocomplete="off">
+        <button id="reset">Reset</button>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div class="grid">
+        <table aria-label="Claims">
+          <colgroup></colgroup>
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="empty" hidden><h2>No matching claims</h2><p>Try a different search or clear the filters.</p><button>Clear filters</button></div>
+      </div>
+      <footer>
+        <span class="eyebrow">Showing</span>
+        <span id="results" role="status"></span>
+        <span id="total"></span>
+        <span class="date">As of <span class="mono">Dec 16, 2026</span></span>
+      </footer>
+    </main>
+    <aside hidden aria-label="Claim details">
+      <div class="subject">
+        <div><h2 class="mono" id="claimNumber" tabindex="-1"></h2><p id="insured"></p></div>
+        <div><span class="eyebrow">Estimate</span><strong id="estimate" class="mono"></strong></div>
+        <button class="icon" aria-label="Close claim" id="close" title="Close claim (Esc)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>
+        </button>
+      </div>
+      <div class="details">
+        <section>
+          <h3 class="eyebrow">Loss details</h3>
+          <div id="summary"></div>
+          <dl id="facts"></dl>
+        </section>
+        <section>
+          <h3 class="eyebrow">Claim handling</h3>
+          <form id="edit">
+            <label>Adjuster<select id="assign"></select></label>
+            <label>Status<select id="stage"></select></label>
+          </form>
+        </section>
+        <section>
+          <h3 class="eyebrow">Activity</h3>
+          <ol id="activity"></ol>
+        </section>
+      </div>
+      <div class="actions">
+        <span id="feedback" role="status"></span>
+        <button id="cancel">Cancel</button>
+        <button type="submit" form="edit" id="save" class="primary" disabled>Save changes</button>
+      </div>
+    </aside>
+  </div>
+  <dialog aria-labelledby="question">
+    <h2 id="question">Discard unsaved changes?</h2>
+    <p>The current claim has changes that haven’t been saved.</p>
+    <form method="dialog" class="actions">
+      <button value="keep" autofocus>Keep editing</button><button class="primary" value="discard">Discard changes</button>
+    </form>
+  </dialog>
+</body>
+</html>

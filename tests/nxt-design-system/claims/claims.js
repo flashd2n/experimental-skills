@@ -1,0 +1,43 @@
+// Fictional personal lines portfolio as of December 16, 2026.
+// Claim, insured, city, line, loss, estimate (USD), days since reported,
+// reporting delay, review date relative to snapshot, adjuster, stage, intake notes.
+const adjusters = ['Unassigned', 'E. Brooks', 'R. Mehta', 'N. Park', 'C. Morales', 'J. Okafor'];
+const stages = ['New', 'In review', 'Awaiting docs', 'Approved', 'Closed'];
+const portfolio = [
+ [84261,'Elise Porter','Albany, NY','Home','Water damage',18450,0,1,1,0,0,'A supply line under the kitchen sink split overnight. Water reached the hardwood floor and the basement ceiling.'],
+ [84258,'Daniel Navarro','Newark, NJ','Auto','Collision',7240,0,0,1,2,1,'Rear impact in slow traffic on Route 21. The repair shop reports damage to the liftgate and bumper.'],
+ [84255,'Miriam Clarke','Hartford, CT','Renters','Theft',3120,0,2,2,0,0,'Laptop and camera equipment taken from a locked apartment. Building management confirmed damage to the entry door.'],
+ [84251,'Owen Sullivan','Providence, RI','Auto','Glass',895,0,1,0,1,3,'A stone cracked the windshield on I-95. The glass shop included camera recalibration in its quote.'],
+ [84244,'Hannah Lee','Worcester, MA','Home','Wind damage',23780,1,1,-1,3,2,'A tree limb punctured the rear roof slope. Temporary covering is in place. The roofer’s itemized estimate is pending.'],
+ [84243,'Isaac Bennett','Trenton, NJ','Auto','Collision',12560,1,1,0,4,1,'Sideswipe at a merge damaged both passenger doors. Dash camera footage is available.'],
+ [84239,'Avery Martin','Portland, ME','Condo','Smoke damage',9750,1,0,1,0,0,'Smoke from a neighboring unit affected walls, rugs and upholstery. The building association is coordinating cleanup.'],
+ [84237,'Simone Laurent','Buffalo, NY','Home','Frozen pipe',41600,1,2,2,5,1,'A burst heating pipe saturated two bedrooms. A mitigation crew removed wet drywall and started drying.'],
+ [84232,'Grace Patel','Burlington, VT','Auto','Animal strike',4510,1,1,0,1,2,'A deer strike damaged the grille and left headlamp. Requested additional photos from the body shop.'],
+ [84228,'Leo Walsh','Boston, MA','Renters','Water damage',2165,2,1,-1,0,0,'A leaking radiator damaged a desk, monitor and books. The tenant submitted photos of the affected items.'],
+ [84221,'Isabel Cruz','Stamford, CT','Auto','Theft',28400,2,0,1,3,1,'Vehicle missing from a residential parking garage. The insured supplied a police report number and both sets of keys.'],
+ [84218,'Marcus Bell','Yonkers, NY','Home','Fire',156800,2,2,0,2,1,'A kitchen fire damaged cabinets and roof framing. The family is staying in temporary accommodation.'],
+ [84216,'Parker Davis','Concord, NH','Condo','Water damage',13890,2,1,3,4,2,'A dishwasher leak affected flooring in the unit below. Requested the master policy from the association.'],
+ [84211,'Lucia Santos','Cambridge, MA','Auto','Vandalism',1750,2,0,1,5,3,'Both driver-side panels were scratched in a public garage. The estimate covers refinishing and paint blending.'],
+ [84205,'Noah Jensen','Bangor, ME','Home','Wind damage',8650,3,2,-1,1,1,'High winds removed shingles and loosened siding on the west wall. An exterior inspection is required.'],
+ [84201,'Adeline Foster','Jersey City, NJ','Renters','Theft',1490,3,1,1,0,0,'A bicycle was taken from the building’s secured storage room. The insured provided a purchase receipt.'],
+ [84195,'Ethan Wu','New Haven, CT','Auto','Collision',5340,3,0,2,4,1,'A parked vehicle was struck by a delivery van. Damage is concentrated at the rear quarter panel.'],
+ [84189,'Rosa Mendoza','Rochester, NY','Home','Liability',32500,4,4,4,5,2,'A visitor reported slipping on the front steps. Requested a witness statement and photographs of the entryway.'],
+ [84182,'Caleb Morgan','Lowell, MA','Auto','Glass',680,4,1,null,3,4,'Windshield replaced after a motorway stone strike. The repair invoice matched the approved quote.'],
+ [84176,'Nadia Kim','Warwick, RI','Condo','Water damage',6350,5,1,-2,2,2,'A failed toilet seal damaged bathroom flooring and adjoining cabinetry. Awaiting a plumber’s cause report.'],
+ [84172,'Walter Reed','Manchester, NH','Auto','Animal strike',8230,5,0,1,1,3,'Front-end damage following a deer strike. Inspection confirmed damage to the radiator and hood.'],
+ [84166,'Amelia Scott','Montpelier, VT','Home','Ice damage',17290,6,2,2,4,1,'Ice buildup at the eaves allowed water into the attic. The contractor identified wet insulation above two rooms.'],
+ [84159,'Darius Collins','Syracuse, NY','Auto','Collision',19740,6,1,0,3,1,'Vehicle slid into a barrier during a snowstorm. The repair facility identified possible frame damage.'],
+ [84152,'Tessa Brennan','Hoboken, NJ','Renters','Smoke damage',3825,7,3,null,5,4,'A small appliance fire left smoke residue on furniture. Professional cleaning was completed.'],
+ [84147,'Victor Lin','Quincy, MA','Home','Theft',5475,7,2,1,2,2,'Power tools and landscaping equipment taken from a detached garage. Requested a detailed inventory.'],
+ [84140,'Cora Webb','Bridgeport, CT','Auto','Glass',1020,8,1,null,4,4,'A falling branch shattered the rear window. Glass replacement and interior cleanup are complete.'],
+ [84132,'Peter Novak','Brooklyn, NY','Condo','Fire',83250,8,0,2,1,1,'An electrical fault caused a bedroom fire. An independent estimator is reviewing the interior rebuild scope.'],
+ [84124,'Sofia Russo','Salem, MA','Home','Water damage',21980,9,2,0,3,3,'An upstairs bath overflow damaged the dining room ceiling. The contractor submitted a revised repair quote.'],
+ [84115,'James Ellis','Dover, NH','Auto','Vandalism',2340,10,1,null,2,4,'Two windows broken while the vehicle was parked overnight. The repair shop replaced the glass and trim.'],
+ [84108,'Ruth Daniels','Rutland, VT','Home','Wind damage',33900,10,1,3,5,1,'A large tree fell across a detached garage. An engineer inspected the roof supports and foundation.'],
+ [84091,'Eric Nasser','Edison, NJ','Auto','Collision',11480,11,0,-3,4,2,'Intersection collision involving two cars. Requested the final incident report from the responding department.'],
+ [84083,'June Taylor','Portsmouth, NH','Renters','Water damage',2650,12,2,null,1,4,'Water from a broken sprinkler damaged clothing and a mattress. Replacement receipts were verified.'],
+ [84079,'Helena Silva','Augusta, ME','Home','Frozen pipe',25400,13,1,1,2,3,'A frozen pipe burst in the laundry room. Drying is complete and the reconstruction estimate has been reviewed.'],
+ [84067,'Ben Walker','Pawtucket, RI','Auto','Theft',22100,14,0,4,5,1,'Vehicle recovered with ignition and interior damage. The tow yard supplied an inventory and photographs.'],
+ [84056,'Evelyn Ross','Ithaca, NY','Condo','Smoke damage',11500,15,2,null,3,4,'Smoke entered through shared ventilation. Duct and upholstery cleaning were completed by a specialist.'],
+ [84044,'George Chen','Waltham, MA','Auto','Collision',7930,16,1,null,4,4,'Front bumper and headlight damage after a low-speed collision. Repairs and supplemental paint work are complete.']
+];
