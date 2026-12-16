@@ -1,0 +1,3 @@
+interface:
+  display_name: "Deploy Web App"
+  short_description: "Publish or update a public Netlify demo"
